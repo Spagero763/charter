@@ -27,11 +27,14 @@ export default function Shell({ fund, wallet, children }: { fund: Fund | null; w
               key={l.to}
               to={l.to}
               end={l.to === "/"}
-              className={({ isActive }) =>
-                `rounded-full px-3.5 py-1.5 text-sm transition ${isActive ? "bg-paper text-ink" : "text-fog hover:text-paper"}`
-              }
+              className={({ isActive }) => `relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${isActive ? "text-ink" : "text-fog hover:text-paper"}`}
             >
-              {l.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                  <span className="relative">{l.label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>

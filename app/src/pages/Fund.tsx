@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Activity from "../components/Activity";
+import Counter from "../components/Counter";
 import MandateCard from "../components/MandateCard";
 import Sparkline from "../components/Sparkline";
 import Stat from "../components/Stat";
@@ -22,7 +23,7 @@ export default function FundPage({ fund, log, error }: { fund: Fund | null; log:
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <div className="text-xs uppercase tracking-[0.14em] text-fog">Share price · USDC</div>
-              <div className="num mt-2 font-display text-6xl text-bone sm:text-7xl">{price(fund.price_e6)}</div>
+              <div className="num mt-2 font-display text-6xl text-bone sm:text-7xl"><Counter value={fund.price_e6} format={price} duration={1.2} /></div>
               <div className="mt-2 text-sm text-fog">
                 {fund.marked_at ? `marked ${when(fund.marked_at)}` : "not marked yet"}
                 {drawdown > 0 && <span className="text-ember"> · {(drawdown * 100).toFixed(2)}% below peak</span>}
@@ -41,10 +42,10 @@ export default function FundPage({ fund, log, error }: { fund: Fund | null; log:
         </motion.div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat label="Net assets" value={usd(fund.nav_e6)} hint="liquidation value, signed quotes" />
-          <Stat label="Shares" value={shares(fund.total_shares)} hint={fund.symbol} />
-          <Stat label="Trades" value={trades} hint={`${fund.trades_today} today`} tone="moss" />
-          <Stat label="Rejected" value={fund.rejections} hint="blocked by the guardian" tone={fund.rejections ? "ember" : undefined} />
+          <Stat index={0} label="Net assets" value={<Counter value={fund.nav_e6} format={(v) => usd(v)} />} hint="liquidation value, signed quotes" />
+          <Stat index={1} label="Shares" value={<Counter value={Number(fund.total_shares)} format={(v) => shares(Math.round(v))} />} hint={fund.symbol} />
+          <Stat index={2} label="Trades" value={trades} hint={`${fund.trades_today} today`} tone="moss" />
+          <Stat index={3} label="Rejected" value={fund.rejections} hint="blocked by the guardian" tone={fund.rejections ? "ember" : undefined} />
         </div>
 
         <div className="panel p-6">
@@ -75,8 +76,8 @@ export default function FundPage({ fund, log, error }: { fund: Fund | null; log:
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <Link to="/deposit" className="rounded-2xl bg-wax px-5 py-4 text-center text-sm font-medium text-ink transition hover:brightness-110">Deposit</Link>
-          <Link to="/redeem" className="hairline rounded-2xl px-5 py-4 text-center text-sm text-paper transition hover:border-line-strong">Redeem</Link>
+          <Link to="/deposit" className="rounded-2xl bg-wax px-5 py-4 text-center text-sm font-medium text-ink transition hover:-translate-y-px hover:brightness-110 active:scale-[0.98]">Deposit</Link>
+          <Link to="/redeem" className="hairline rounded-2xl px-5 py-4 text-center text-sm text-paper transition hover:-translate-y-px hover:border-line-strong active:scale-[0.98]">Redeem</Link>
         </div>
       </aside>
     </div>

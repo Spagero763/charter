@@ -40,9 +40,15 @@ export default function Activity({ entries, compact = false }: { entries: Entry[
   const rows = entries.filter((e) => compact ? e.kind !== "mark" : true);
   return (
     <ul className="divide-y divide-line">
-      <AnimatePresence initial={false}>
-        {rows.map((e) => (
-          <motion.li key={e.seq} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-[1fr_auto] gap-x-4 py-3.5">
+      <AnimatePresence>
+        {rows.map((e, i) => (
+          <motion.li
+            key={e.seq}
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: Math.min(i, 12) * 0.045, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-[1fr_auto] gap-x-4 py-3.5"
+          >
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${tone[e.kind] ?? "bg-line text-fog"}`}>{label[e.kind] ?? e.kind}</span>
