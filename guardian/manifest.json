@@ -1,0 +1,12 @@
+{
+  "display": { "name": "Charter guardian" },
+  "capabilities": {
+    "network": ["1click.chaindefuser.com", "rpc.mainnet.fastnear.com"]
+  },
+  "signing_keys": [
+    { "path": "fund", "type": "ed25519", "bind": "wasm", "caller": "predecessor" }
+  ],
+  "encryption_keys": [
+    { "path": "seal", "bind": "wasm", "caller": "predecessor" }
+  ]
+}

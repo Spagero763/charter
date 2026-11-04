@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+target/
+.next/
+dist/
+ops/.state/
+app/node_modules/
+app/dist/
+app/.vercel/
+ops/notes/demo.md
+ops/notes/builders-profile.md
+app/tsconfig.tsbuildinfo
