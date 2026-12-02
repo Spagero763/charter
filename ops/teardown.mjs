@@ -6,7 +6,7 @@ process.loadEnvFile(new URL("../.env", import.meta.url));
 const [,, fundId] = process.argv;
 if (!fundId) throw new Error("usage: node teardown.mjs <fund.near>");
 
-const RPC = "https://rpc.mainnet.fastnear.com";
+const RPC = process.env.NEAR_RPC ?? "https://rpc.mainnet.fastnear.com";
 const me = process.env.NEAR_ACCOUNT_ID;
 const fund = new Account(fundId, RPC, process.env.NEAR_PRIVATE_KEY);
 const state = await fund.provider.callFunction({ contractId: fundId, method: "get_fund", args: {} });

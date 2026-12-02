@@ -4,7 +4,7 @@ A private fund whose manager cannot break its own rules.
 
 An AI manager proposes trades. A guardian running inside a hardware enclave holds the fund's only key, checks every proposal against a mandate fixed at launch, and signs only what passes. Trades settle on NEAR Intents' confidential shard, so positions are never public. Depositors get a verified share price, a hash-chained log of every decision including every rejection, and an optional viewing key that reveals the book to a chosen auditor for a window of time.
 
-Live fund: `charter.spageroadmin.near` on NEAR mainnet. App: https://charter-tawny.vercel.app
+The mainnet fund `charter.spageroadmin.near` ran from November to December 2026 and has been wound down: every share was redeemed and the contract deleted. Its full history, including the forged-order rejection, stays readable on the explorer, and the demo is at https://youtu.be/YTom8Vb9i1E. To run your own, follow "Reproduce" below.
 
 ## The problem
 

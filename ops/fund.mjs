@@ -11,7 +11,7 @@ import { open, publicKeyOf, seal } from "./box.mjs";
 
 process.loadEnvFile(new URL("../.env", import.meta.url));
 
-const RPC = "https://rpc.mainnet.fastnear.com";
+const RPC = process.env.NEAR_RPC ?? "https://rpc.mainnet.fastnear.com";
 const API = "https://1click.chaindefuser.com/v0";
 const USDT = "usdt.tether-token.near";
 const USDC = "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1";

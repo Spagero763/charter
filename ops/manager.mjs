@@ -8,7 +8,7 @@ import { open, publicKeyOf, seal } from "./box.mjs";
 
 process.loadEnvFile(new URL("../.env", import.meta.url));
 
-const RPC = "https://rpc.mainnet.fastnear.com";
+const RPC = process.env.NEAR_RPC ?? "https://rpc.mainnet.fastnear.com";
 const AI = "https://cloud-api.near.ai/v1";
 // NEAR-hosted models that run inside NEAR AI's own enclaves, in order of preference.
 const MODELS = [...new Set([process.env.NEAR_AI_MODEL, "deepseek-ai/DeepSeek-V4.1-Flash-1017", "Qwen/Qwen3.8-27B", "Qwen/Qwen3.6-35B-A3B-FP8"].filter(Boolean))];
